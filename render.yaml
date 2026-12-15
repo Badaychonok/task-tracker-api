@@ -1,0 +1,28 @@
+databases:
+  - name: tracker-db
+    plan: free
+    databaseName: tracker_db
+    user: tracker_user
+
+services:
+  - type: web
+    name: task-tracker-api
+    runtime: python
+    plan: free
+    buildCommand: ./build.sh
+    startCommand: gunicorn config.wsgi:application
+    envVars:
+      - key: SECRET_KEY
+        generateValue: true
+      - key: DEBUG
+        value: "False"
+      - key: DATABASE_URL
+        fromDatabase:
+          name: tracker-db
+          property: connectionString
+      - key: DJANGO_SUPERUSER_USERNAME
+        value: admin
+      - key: DJANGO_SUPERUSER_EMAIL
+        value: admin@tracker.uz
+      - key: DJANGO_SUPERUSER_PASSWORD
+        sync: false
