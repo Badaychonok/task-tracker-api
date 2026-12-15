@@ -26,3 +26,5 @@ services:
         value: admin@tracker.uz
       - key: DJANGO_SUPERUSER_PASSWORD
         sync: false
+      - key: DEMO_PASSWORD
+        sync: false
