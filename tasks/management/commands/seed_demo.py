@@ -46,15 +46,14 @@ class Command(BaseCommand):
             categories[name] = Category.objects.create(user=user, name=name)
 
         for title, category, status, priority, deadline_shift, done_days_ago in TASKS:
-            task = Task.objects.create(
+            Task.objects.create(
                 user=user,
                 title=title,
                 category=categories.get(category),
                 status=status,
                 priority=priority,
                 deadline=today + timedelta(days=deadline_shift) if deadline_shift is not None else None,
+                completed_at=now - timedelta(days=done_days_ago) if done_days_ago is not None else None,
             )
-            if done_days_ago is not None:
-                Task.objects.filter(pk=task.pk).update(completed_at=now - timedelta(days=done_days_ago))
 
         self.stdout.write(self.style.SUCCESS(f"Пользователь {user.username}: {user.tasks.count()} задач"))
