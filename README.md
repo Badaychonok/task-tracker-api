@@ -31,8 +31,10 @@ python manage.py createsuperuser
 python manage.py runserver
 ```
 
-Swagger: http://127.0.0.1:8000/api/docs/
-Админка: http://127.0.0.1:8000/admin/
+На macOS и Linux окружение включается командой `source .venv/bin/activate`, а `.env` создаётся через `cp .env.example .env`.
+
+- Swagger: http://127.0.0.1:8000/api/docs/
+- Админка: http://127.0.0.1:8000/admin/
 
 Тестовый пользователь с категориями и 12 задачами:
 
@@ -61,7 +63,7 @@ DATABASE_URL=sqlite:///db.sqlite3
 
 ## Запросы
 
-Без токена открыты только регистрация, вход и Swagger. В остальных запросах нужен заголовок `Authorization: Token <токен>`.
+Без токена открыты только регистрация, вход и Swagger. В остальных запросах нужен заголовок `Authorization: Token <токен>`. В Swagger токен вводится через кнопку Authorize вместе со словом Token: `Token <токен>`.
 
 | Метод | Адрес | Что делает |
 |---|---|---|
