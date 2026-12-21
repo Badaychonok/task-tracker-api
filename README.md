@@ -2,7 +2,7 @@
 
 Бэкенд трекера задач на Django REST Framework: пользователь раскладывает дела по категориям, ставит приоритет и дедлайн, отмечает выполненные и видит свой прогресс в цифрах.
 
-Демо: https://task-tracker-api.onrender.com/api/docs/
+Демо: https://task-tracker-api-ur8y.onrender.com/api/docs/
 
 ## Возможности
 
